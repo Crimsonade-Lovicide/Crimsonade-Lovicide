@@ -53,8 +53,10 @@ def build():
     box('frame', (0.03, 0.46, 0.36), (fx, fy, fz), wood('frame', (0.09, 0.05, 0.03), 0.4))
     box('paper', (0.01, 0.40, 0.30), (fx + 0.018, fy, fz), clay('paper', PAPER, 0.8))
     ink = clay('ink', (0.12, 0.11, 0.1), 0.6)
-    marks = scribble('cert_marks', -0.15, 0.08, 0.0, 0.3, 9, ink, line_gap=0.022, height=0.004, seed=7)
-    marks.rotation_euler = (math.radians(90), 0, math.radians(90)); marks.location = (fx + 0.024, fy, fz + 0.02)
+    marks = scribble('cert_marks', -0.13, 0.08, 0.0, 0.26, 8, ink, line_gap=0.022, height=0.004, seed=7)
+    bpy.ops.object.select_all(action='DESELECT'); marks.select_set(True); bpy.context.view_layer.objects.active = marks
+    bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')      # so it sits centred on the paper
+    marks.rotation_euler = (math.radians(90), 0, math.radians(90)); marks.location = (fx + 0.024, fy - 0.01, fz + 0.035)
     cyl('seal', 0.03, 0.004, (fx + 0.024, fy + 0.13, fz - 0.1), clay('seal', (0.5, 0.42, 0.2), 0.5), rot=(0, math.radians(90), 0))
     # the flashlight: a spot in the hallway, aimed at the gap, wandering; then it comes to the doorway and finds the wall
     end = round(DUR * FPS)
@@ -82,7 +84,8 @@ def build():
     zoom(cam, ((1, 24), (300, 24), (end, 34)))
     focus(cam, focus_empty('focus', ((1, (DX, yb, 1.0)), (240, (DX, yb, 1.0)), (330, (fx, fy, fz)))), fstop=2.0)
     handheld(cam, 0.006, 28, 1); handheld(ctgt, 0.03, 34, 2)
-    vignette(0.45)
+    vignette(0.3)
+    bpy.context.scene.view_settings.exposure = 0.6
     export_tracks('L1', {'door': (DX, yb, 1.0), 'certificate': CERT})
 
 

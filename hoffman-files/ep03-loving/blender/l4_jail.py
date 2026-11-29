@@ -33,8 +33,8 @@ def build():
     light('AREA', (0, 8.6, H - 0.2), 15, MOON, size=1.0, rot=(0, 0, 0))        # dim spill at the far end
     end = round(DUR * FPS)
     cam, tgt = camera((-0.35, -0.4, 1.3), (0.3, 6.0, 1.2), lens=26)
-    key(cam, 'location', 1, Vector((-0.35, -0.4, 1.3))); key(cam, 'location', end, Vector((-0.25, 1.9, 1.35)))
-    key(tgt, 'location', 1, Vector((0.3, 6.0, 1.2))); key(tgt, 'location', end, Vector((0.9, 4.2, 1.1)))   # drifts toward the cells
+    key(cam, 'location', 1, Vector((-0.35, -0.4, 1.3))); key(cam, 'location', end, Vector((-0.3, 1.3, 1.35)))
+    key(tgt, 'location', 1, Vector((0.3, 6.0, 1.2))); key(tgt, 'location', end, Vector((0.45, 6.5, 1.15)))   # drifts toward the cells
     zoom(cam, ((1, 26), (end, 30)))
     focus(cam, focus_empty('focus', ((1, (CW / 2, 2.4, 1.3)), (end, (CW / 2, 3.4, 1.2)))), fstop=2.2)
     handheld(cam, 0.008, 24, 3); handheld(tgt, 0.05, 30, 4)

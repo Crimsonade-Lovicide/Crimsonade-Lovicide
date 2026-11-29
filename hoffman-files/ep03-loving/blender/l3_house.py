@@ -72,11 +72,11 @@ def build(newer=False):
     light('AREA', (10, -20, 30), 120, MOON, size=30, rot=look_rot((10, -20, 30), (0, 0, 0)))
     light('AREA', (-4, -26, 6), 260, (0.7, 0.72, 0.85), size=20, rot=look_rot((-4, -26, 6), (0, 0, 2.5)))   # dusk skylight on the front
     end = round(DUR * FPS)
-    far, near = (-7.2, -25.5, 1.25), (-4.9, -15.5, 1.45)
+    far, near = (-7.2, -26.5, 1.25), (-5.6, -19.5, 1.35)
     start, stop = (near, far) if newer else (far, near)           # in toward the first house; away from the last
     cam, tgt = camera(start, (0.5, 0, 2.6 if not newer else 1.8), lens=30)
     key(cam, 'location', 1, Vector(start)); key(cam, 'location', end, Vector(stop))
-    zoom(cam, ((1, 34), (end, 30)) if newer else ((1, 30), (end, 36)))
+    zoom(cam, ((1, 32), (end, 28)) if newer else ((1, 28), (end, 32)))
     focus(cam, tgt, fstop=4.0)
     vignette(0.4)
     export_tracks(name, {'house': (0, 0, 3.0)})
