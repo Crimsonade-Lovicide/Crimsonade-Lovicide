@@ -21,7 +21,10 @@ def build():
     for yc in (-3.0, 0.0, 3.0):
         box(f'wall_r_low{yc}', (0.15, 1.2, 1.0), (W / 2, yc, 0.5), plaster)
         box(f'wall_r_high{yc}', (0.15, 1.2, 1.0), (W / 2, yc, H - 0.5), plaster)
-        light('AREA', (W / 2 + 0.5, yc, 2.5), 1300, (0.85, 0.9, 1.0), size=1.4, rot=(0, math.radians(-90), 0))
+        light('AREA', (W / 2 + 0.5, yc, 2.5), 380, (0.85, 0.9, 1.0), size=1.4, rot=(0, math.radians(90), 0))   # faces -x, into the room
+        box(f'mullion_v{yc}', (0.06, 0.05, 3.0), (W / 2, yc, 2.5), oak)            # window frame: one upright, two bars
+        for zb in (1.9, 3.1): box(f'mullion_h{yc}{zb}', (0.06, 1.2, 0.05), (W / 2, yc, zb), oak)
+    box('winter_sky', (0.05, 60, 24), (W / 2 + 3.0, 0, H / 2), mat_emit('winter_sky', (0.78, 0.82, 0.9), 2.2))   # what the windows look out on
     box('wainscot', (W, 0.05, 1.1), (0, D / 2 - 0.1, 0.55), oak)
     # the bench: a raised panelled desk, the judge's chair behind it, empty
     box('bench_dais', (4.2, 1.8, 0.5), (0, D / 2 - 1.3, 0.25), oak)

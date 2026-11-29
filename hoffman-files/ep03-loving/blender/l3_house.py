@@ -12,10 +12,11 @@ def ground_and_roads(sky):
     dirt = clay('road', (0.2, 0.17, 0.13), 0.95)
     box('road_ns', (4.0, 120, 0.03), (-7, 0, 0.0), dirt)
     box('road_ew', (120, 4.0, 0.03), (0, -9, 0.0), dirt)
-    for i in range(10):                                   # sky: bright at the horizon, darker upward, in soft steps
-        k = 1.0 - 0.085 * i
-        box(f'sky{i}', (200, 0.2, 4.2), (0, 60 + i * 0.01, 2 + i * 4), mat_emit(f'sky{i}', tuple(c * k for c in sky), 1.0))
-    box('sky_top', (200, 0.2, 40), (0, 60.2, 62), mat_emit('sky_top', tuple(c * 0.15 for c in sky), 1.0))
+    n = 60                                                # sky: bright at the horizon, darker upward; fine steps so no banding shows
+    for i in range(n):
+        k = 1.0 - 0.765 * i / (n - 1)
+        box(f'sky{i}', (200, 0.2, 0.75), (0, 60 + i * 0.002, 2 + i * 0.7), mat_emit(f'sky{i}', tuple(c * k for c in sky), 1.0))
+    box('sky_top', (200, 0.2, 40), (0, 60.2, 63.3), mat_emit('sky_top', tuple(c * 0.235 for c in sky), 1.0))
 
 
 def two_storey(x, y):
