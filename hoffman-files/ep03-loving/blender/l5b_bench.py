@@ -44,8 +44,11 @@ def build():
     for k in range(-20, 21): box(f'baluster{k}', (0.04, 0.04, 0.9), (k * 0.21, -1.8, 0.45), oak)
     light('AREA', (0, 0, H - 0.1), 320, LAMP, size=4)
     end = round(DUR * FPS)
-    cam, tgt = camera((-1.0, -D / 2 + 1.0, 1.55), (0.2, D / 2 - 1.5, 1.4), lens=28)
-    key(cam, 'location', 1, Vector((-1.0, -D / 2 + 1.0, 1.55))); key(cam, 'location', end, Vector((-0.7, -D / 2 + 2.2, 1.55)))
+    cam, tgt = camera((-0.6, -D / 2 + 0.9, 1.05), (0.0, D / 2 - 0.8, 1.6), lens=28)
+    key(cam, 'location', 1, Vector((-0.6, -D / 2 + 0.9, 1.05))); key(cam, 'location', end, Vector((-0.15, -2.3, 1.1)))
+    zoom(cam, ((1, 28), (end, 40)))
+    focus(cam, focus_empty('focus', ((1, (0, D / 2 - 0.6, 1.7)),)), fstop=2.0)
+    vignette(0.4)
     export_tracks('L5B', {'bench': (0, D / 2 - 1.95, 1.8)})
 
 

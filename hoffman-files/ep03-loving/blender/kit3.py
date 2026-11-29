@@ -93,3 +93,63 @@ def tree(name, loc, h, crown, mat_trunk, mat_leaf=None, seed=0):
         for i in range(6):
             a = r.uniform(0, 2 * math.pi); zz = z + h * r.uniform(0.35, 0.6)
             capsule(f'{name}_br{i}', (x, y, zz), (x + math.cos(a) * crown, y + math.sin(a) * crown, zz + h * 0.35), 0.035 * h / 6, mat_trunk)
+
+
+# ---- camera drama: shallow focus, handheld drift, zoom, a failing bulb, a vignette -------------------------------
+def focus(cam, target, fstop=2.8):
+    """Shallow depth of field on `target` (an object or empty; animate the empty to rack focus)."""
+    cam.data.dof.use_dof = True; cam.data.dof.focus_object = target; cam.data.dof.aperture_fstop = fstop
+    return target
+
+
+def focus_empty(name, frames_locs):
+    """An empty that moves between focus points: [(frame, (x, y, z)), ...]. Use with focus() to rack focus."""
+    e = empty(name, frames_locs[0][1])
+    for f, loc in frames_locs: key(e, 'location', f, Vector(loc))
+    return e
+
+
+def handheld(obj, amp=0.01, scale=30.0, seed=0):
+    """Slow random drift on top of whatever path obj already has: on the camera it breathes, on the aim point it
+    sways. amp in metres; scale in frames (bigger = slower)."""
+    if not (obj.animation_data and obj.animation_data.action):
+        obj.keyframe_insert(data_path='location', frame=1)
+    for fc in obj.animation_data.action.fcurves:
+        if fc.data_path == 'location':
+            m = fc.modifiers.new('NOISE'); m.strength = amp * 2; m.scale = scale; m.phase = seed * 31 + fc.array_index * 17
+
+
+def zoom(cam, frames_lenses):
+    """Animate focal length: [(frame, mm), ...]. A slow zoom while the camera moves in tightens the frame."""
+    for f, mm in frames_lenses:
+        cam.data.lens = mm; cam.data.keyframe_insert(data_path='lens', frame=f)
+
+
+def flicker(light_obj, mat, base_light, base_mat, frames_levels):
+    """A failing bulb: [(frame, level 0..1), ...], held between keys (no smooth fades)."""
+    em = next(n for n in mat.node_tree.nodes if n.type == 'EMISSION')
+    for f, lv in frames_levels:
+        light_obj.data.energy = base_light * lv; light_obj.data.keyframe_insert(data_path='energy', frame=f)
+        em.inputs['Strength'].default_value = base_mat * lv; em.inputs['Strength'].keyframe_insert('default_value', frame=f)
+    for ad in (light_obj.data.animation_data, mat.node_tree.animation_data):
+        for fc in ad.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+
+
+def vignette(strength=0.35):
+    """Darken the frame edges in the compositor, after glare if there is one."""
+    s = bpy.context.scene; s.use_nodes = True; nt = s.node_tree
+    co = next((n for n in nt.nodes if n.type == 'COMPOSITE'), None)
+    if co is None:
+        for n in list(nt.nodes): nt.nodes.remove(n)
+        rl = nt.nodes.new('CompositorNodeRLayers'); co = nt.nodes.new('CompositorNodeComposite')
+        nt.links.new(rl.outputs['Image'], co.inputs['Image'])
+    src = co.inputs['Image'].links[0].from_socket
+    el = nt.nodes.new('CompositorNodeEllipseMask'); el.width, el.height = 1.05, 1.0
+    el.inputs['Mask'].default_value = 0.0; el.inputs['Value'].default_value = 1.0
+    bl = nt.nodes.new('CompositorNodeBlur'); bl.filter_type = 'FAST_GAUSS'
+    bl.size_x = bl.size_y = int(0.18 * s.render.resolution_x)
+    mx = nt.nodes.new('CompositorNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs['Fac'].default_value = strength
+    nt.links.new(el.outputs['Mask'], bl.inputs['Image'])
+    nt.links.new(src, mx.inputs[1]); nt.links.new(bl.outputs['Image'], mx.inputs[2])
+    nt.links.new(mx.outputs['Image'], co.inputs['Image'])

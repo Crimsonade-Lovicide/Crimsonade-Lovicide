@@ -26,12 +26,19 @@ def build():
         box(f'c{i}_mattress', (0.75, 1.85, 0.1), (x + 1.65, cy0 + 1.2, 0.54), clay(f'mat{i}', (0.3, 0.29, 0.25), 0.95))
     box('cell_front_wall', (0.15, 2.4, H), (CW / 2 + 0.075, 7.8, H / 2), paint)
     cyl('cord', 0.006, 0.4, (0, 3.3, H - 0.2), iron)
-    sphere('bulb', 0.045, (0, 3.3, H - 0.44), mat_emit('bulb', LAMP, 40))
-    light('POINT', (0, 3.3, H - 0.5), 70, LAMP, size=0.05)
+    bulb_mat = mat_emit('bulb', LAMP, 40)
+    sphere('bulb', 0.045, (0, 3.3, H - 0.44), bulb_mat)
+    bulb = light('POINT', (0, 3.3, H - 0.5), 70, LAMP, size=0.05)
+    flicker(bulb, bulb_mat, 70, 40, ((1, 1), (58, 0.25), (60, 1), (63, 0.1), (66, 0.9), (140, 0.3), (142, 1)))
     light('AREA', (0, 8.6, H - 0.2), 15, MOON, size=1.0, rot=(0, 0, 0))        # dim spill at the far end
     end = round(DUR * FPS)
-    cam, tgt = camera((-0.35, -0.2, 1.55), (0.3, 6.0, 1.2), lens=26)
-    key(cam, 'location', 1, Vector((-0.35, -0.2, 1.55))); key(cam, 'location', end, Vector((-0.3, 1.0, 1.5)))
+    cam, tgt = camera((-0.35, -0.4, 1.3), (0.3, 6.0, 1.2), lens=26)
+    key(cam, 'location', 1, Vector((-0.35, -0.4, 1.3))); key(cam, 'location', end, Vector((-0.25, 1.9, 1.35)))
+    key(tgt, 'location', 1, Vector((0.3, 6.0, 1.2))); key(tgt, 'location', end, Vector((0.9, 4.2, 1.1)))   # drifts toward the cells
+    zoom(cam, ((1, 26), (end, 30)))
+    focus(cam, focus_empty('focus', ((1, (CW / 2, 2.4, 1.3)), (end, (CW / 2, 3.4, 1.2)))), fstop=2.2)
+    handheld(cam, 0.008, 24, 3); handheld(tgt, 0.05, 30, 4)
+    vignette(0.5)
     export_tracks('L4', {'cell': (CW / 2, 2.4, 1.3)})
 
 

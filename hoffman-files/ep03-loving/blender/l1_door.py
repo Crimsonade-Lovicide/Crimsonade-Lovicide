@@ -72,11 +72,17 @@ def build():
         key(fl, 'location', f, Vector(loc)); key(tgt, 'location', f, Vector(aim))
     key(hinge, 'rotation_euler', 1, Vector((0, 0, 0))); key(hinge, 'rotation_euler', 200, Vector((0, 0, 0)))
     key(hinge, 'rotation_euler', 232, Vector((0, 0, math.radians(95))))
-    # camera: low in the far corner on the door, then turns to the certificate and eases in
-    cam, ctgt = camera((1.35, -1.35, 1.05), (DX, yb, 0.9), lens=24)
-    for f, loc, aim in ((1, (1.35, -1.35, 1.05), (DX, yb, 0.85)), (230, (1.3, -1.3, 1.08), (DX, yb, 0.95)),
-                        (330, (0.55, -0.55, 1.4), (fx, fy, fz)), (end, (0.25, -0.15, 1.45), (fx, fy, fz))):
+    # camera: low in the far corner, creeping toward the door; it flinches when the door bangs open, turns with the
+    # flashlight, and pushes in on the certificate while the lens tightens and the focus racks from door to frame
+    cam, ctgt = camera((1.45, -1.45, 0.8), (DX, yb, 0.9), lens=24)
+    for f, loc, aim in ((1, (1.45, -1.45, 0.8), (DX, yb, 0.85)), (198, (1.12, -1.08, 0.92), (DX, yb, 0.95)),
+                        (208, (1.24, -1.22, 0.96), (DX, yb, 1.05)), (232, (1.2, -1.16, 0.98), (DX, yb, 1.0)),
+                        (330, (0.55, -0.55, 1.4), (fx, fy, fz)), (end, (0.3, -0.2, 1.45), (fx, fy, fz))):
         key(cam, 'location', f, Vector(loc)); key(ctgt, 'location', f, Vector(aim))
+    zoom(cam, ((1, 24), (300, 24), (end, 34)))
+    focus(cam, focus_empty('focus', ((1, (DX, yb, 1.0)), (240, (DX, yb, 1.0)), (330, (fx, fy, fz)))), fstop=2.0)
+    handheld(cam, 0.006, 28, 1); handheld(ctgt, 0.03, 34, 2)
+    vignette(0.45)
     export_tracks('L1', {'door': (DX, yb, 1.0), 'certificate': CERT})
 
 
