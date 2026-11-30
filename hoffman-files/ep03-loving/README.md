@@ -35,6 +35,23 @@ Choices that differ from the production doc's first plan:
 - **The closing house stands alone.** Where Richard Loving's house stood relative to the Jeter house is not in the record we hold, so it is not placed beside it.
 - **The certificate, the envelope and the letter carry marks, not words.** Their real wording is not in hand, and legible invented text would be a fabrication.
 
+Camera work (all scenes): slow push-ins or pull-aways, shallow focus, a slight handheld drift on the night scenes,
+and darkened frame edges (`kit3.py`: `focus`, `focus_empty`, `handheld`, `zoom`, `flicker`, `vignette`). L1 creeps
+toward the door and flinches when it opens, then racks focus to the certificate; the L4 bulb stutters twice.
+
+## Music
+
+Three cues from Epidemic Sound's library (human-composed, no vocals, no AI music), picked from the scored preview:
+
+| Cue | Reel time | Over | Track |
+|---|---|---|---|
+| 1 | 0:00–0:43 (enters on the door at 0:20) | Arrest, jail | "Shifting Angles", Experia |
+| 2 | 0:41–1:13 | Trial, exile, the letter | "Reflections", Erik Fernholm |
+| 3 | 1:11–1:48 (peaks as the map goes dark) | Supreme Court, the map, the last house | "Moon Child", Bonnie Grace |
+
+`./score_ep3.sh` lays them under the story-order reel. The tracks themselves are not committed: download them into
+`music/` through the channel's Epidemic Sound account, and clear the YouTube channel in Epidemic Sound before upload.
+
 The map uses the Census Bureau's state boundaries via `us-atlas` (`blender/data/SOURCE.md`).
 
 ```
