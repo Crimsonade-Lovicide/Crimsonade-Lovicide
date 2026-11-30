@@ -89,6 +89,8 @@ def build():
     key(cam, 'location', 1, Vector((1.2, -10.5, 17.5))); key(tgt, 'location', 1, Vector((1.2, -0.9, 0)))
     key(cam, 'location', DIM, Vector((1.4, -10.2, 16.0))); key(tgt, 'location', DIM, Vector((1.3, -1.1, 0)))
     key(cam, 'location', end, Vector((2.8, -8.8, 9.5))); key(tgt, 'location', end, Vector(al_c))
+    focus(cam, tgt, fstop=3.5)
+    vignette(0.45)
     export_tracks('L10', {'alabama': al_c})
 
 

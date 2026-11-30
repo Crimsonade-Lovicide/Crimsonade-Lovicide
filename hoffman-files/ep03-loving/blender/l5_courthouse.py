@@ -43,9 +43,12 @@ def build():
     light('SUN', (0, 0, 20), 2.2, (0.86, 0.9, 1.0), rot=(math.radians(55), 0, math.radians(-30)))   # low January sun, overcast
     light('AREA', (0, -30, 15), 1800, (0.8, 0.85, 0.95), size=40, rot=look_rot((0, -30, 15), (0, 0, 3)))
     end = round(DUR * FPS)
-    start, stop = (-4.5, -30, 1.7), (-3.5, -25, 1.7)
-    cam, tgt = camera(start, (0, 0, 4.2), lens=32)
+    start, stop = (-3.8, -31, 0.55), (-1.6, -21.5, 0.45)
+    cam, tgt = camera(start, (0, 0, 4.2), lens=30)
     key(cam, 'location', 1, Vector(start)); key(cam, 'location', end, Vector(stop))
+    key(tgt, 'location', 1, Vector((0, 0, 4.0))); key(tgt, 'location', end, Vector((0, 0, 5.6)))
+    zoom(cam, ((1, 30), (end, 26)))
+    vignette(0.4)
     export_tracks('L5', {'courthouse': (0, -d / 2, 5)})
 
 

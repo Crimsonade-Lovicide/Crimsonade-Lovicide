@@ -41,6 +41,11 @@ def build():
     start, stop = (0.35, -0.95, 1.35), (0.18, -0.55, 1.12)
     cam, tgt = camera(start, (0.02, 0.02, z), lens=40)
     key(cam, 'location', 1, Vector(start)); key(cam, 'location', end, Vector(stop))
+    key(tgt, 'location', 1, Vector((-0.06, 0.0, z))); key(tgt, 'location', end, Vector((0.14, 0.04, z)))
+    zoom(cam, ((1, 40), (end, 50)))
+    focus(cam, focus_empty('focus', ((1, (-0.12, -0.02, z)), (110, (-0.12, -0.02, z)), (190, (0.2, 0.05, z)))), fstop=1.6)
+    handheld(cam, 0.002, 40, 5)
+    vignette(0.45)
     export_tracks('L7', {'envelope': (-0.12, -0.02, z), 'letter': (0.2, 0.05, z)})
 
 

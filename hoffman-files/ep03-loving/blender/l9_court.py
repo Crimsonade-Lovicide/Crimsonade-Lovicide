@@ -34,9 +34,12 @@ def build():
     spot('lectern_key', (0.0, -6.0, 6.0), (0, -3.2, 1.0), 380, angle=20, blend=0.6)
     light('AREA', (0, -8, 8), 700, (0.85, 0.85, 0.9), size=10, rot=look_rot((0, -8, 8), (0, 1, 2)))
     end = round(DUR * FPS)
-    start, stop = (0.0, -9.8, 1.4), (0.0, -7.4, 1.9)
-    cam, tgt = camera(start, (0, 1.2, 1.6), lens=32)
+    start, stop = (0.0, -11.0, 0.9), (0.0, -6.6, 1.6)
+    cam, tgt = camera(start, (0, 1.2, 1.9), lens=28)
     key(cam, 'location', 1, Vector(start)); key(cam, 'location', end, Vector(stop))
+    zoom(cam, ((1, 28), (end, 35)))
+    focus(cam, focus_empty('focus', ((1, (0, 0.85, 1.8)),)), fstop=2.8)
+    vignette(0.4)
     export_tracks('L9', {'lectern': (0, -3.2, 1.2), 'bench': (0, 0.85, 1.8)})
 
 
