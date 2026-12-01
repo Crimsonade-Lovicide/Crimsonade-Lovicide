@@ -41,16 +41,18 @@ toward the door and flinches when it opens, then racks focus to the certificate;
 
 ## Music
 
-Three cues from Epidemic Sound's library (human-composed, no vocals, no AI music), picked from the scored preview:
+Three cues from the YouTube Audio Library (free, cleared for monetized YouTube videos). Human-composed tracks only, no
+vocals, no AI music. Tracks to be picked; the Epidemic Sound tracks used in the scored preview set the brief:
 
-| Cue | Reel time | Over | Track |
-|---|---|---|---|
-| 1 | 0:00–0:43 (enters on the door at 0:20) | Arrest, jail | "Shifting Angles", Experia |
-| 2 | 0:41–1:13 | Trial, exile, the letter | "Reflections", Erik Fernholm |
-| 3 | 1:11–1:48 (peaks as the map goes dark) | Supreme Court, the map, the last house | "Moon Child", Bonnie Grace |
+| Cue | File in `music/` | Reel time | Over | Brief (preview track) |
+|---|---|---|---|---|
+| 1 | `cue1_tense.mp3` | 0:00–0:43, must hit hard at the door (0:20) | Arrest, jail | Dark, tense strings or pulses ("Shifting Angles", Experia) |
+| 2 | `cue2_sorrow.mp3` | 0:41–1:13 | Trial, exile, the letter | Slow, sad, orchestral or piano ("Reflections", Erik Fernholm) |
+| 3 | `cue3_resolve.mp3` | 1:11–1:48, peaks as the map goes dark (1:34) | Supreme Court, the map, the last house | Solemn build to a hopeful swell ("Moon Child", Bonnie Grace) |
 
-`./score_ep3.sh` lays them under the story-order reel. The tracks themselves are not committed: download them into
-`music/` through the channel's Epidemic Sound account, and clear the YouTube channel in Epidemic Sound before upload.
+Prefer tracks marked "No attribution required"; if one needs attribution, its credit line goes in the episode
+description. The tracks are not committed. Set each cue's in-point, timing and volume in the `CUE1`–`CUE3` lines at
+the top of `./score_ep3.sh`, which lays them under the story-order reel.
 
 The map uses the Census Bureau's state boundaries via `us-atlas` (`blender/data/SOURCE.md`).
 
