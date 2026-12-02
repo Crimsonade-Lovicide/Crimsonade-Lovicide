@@ -12,13 +12,16 @@ a reference brief (naval coil-cannon sequence) without copying it.
 | `dl/partA_draft.mp4` | Part A raw (0–15s, the build) |
 | `dl/partB_draft.mp4` | Part B raw (15–30s, the payoff) |
 | `frames/partA_last.jpg` | Last frame of Part A, used as Part B's `start_image` |
-| `frames/*_contact.jpg` | 1 fps contact sheets for review |
+| `frames/*_contact.jpg` | Contact sheets for review |
+| `dl/partA_v2_draft.mp4` | Part A re-draft: walker fixed as one two-legged mech throughout |
+| `frames/partA_v2_last.jpg` | Last frame of the Part A re-draft (start frame for the next Part B) |
 
 ## Generation
 
 - Platform: Higgsfield, model `kling3_0`, mode `std`, 16:9, 15s, sound on, 30 credits per part.
 - Part A job: `4f856302-86ca-4e8f-9735-c33d303304d4`
 - Part B job: `2a806260-7202-43a3-8c34-a59ac9f5a07e` (start_image = Part A last frame)
+- Part A re-draft job: `d7a7c647-83a9-4cdf-8f8d-156c66f7bc8a` (same settings; prompt below)
 - Join: `ffmpeg` concat, re-encoded H.264 CRF 18 / AAC 192k.
 
 ## Known issues in this draft
@@ -29,7 +32,12 @@ a reference brief (naval coil-cannon sequence) without copying it.
 4. The spray surge over the lancer is missing; the frozen-snowflake beat is unconfirmed.
 5. Audio is present but not checked by ear (the "Nå!" radio line is unverified).
 
-Next step planned: describe the walker as the Part B two-legged mech in both prompts,
+**Re-draft (Part A v2):** issue 1 is fixed. The mech is the same two-legged war mech in
+every shot, and the lancer is clearly visible in the closing frame. New quirks: the lance
+now stands upright on a small tripod rather than pointing into the ice, and the mech reads
+smaller than "hundreds of meters" in the wide shots.
+
+Original next step: describe the walker as the Part B two-legged mech in both prompts,
 re-draft Part A on Standard, then render both parts on Pro.
 
 ## Prompts
@@ -76,3 +84,13 @@ Exactly one armored figure, one lance, one walking fortress. No text, no subtitl
 
 Audio: no music. A colossal detonation thunderclap, a deep sub-bass shock rolling through the ice, shrieking steel, ice cracking like gunshots, roaring water, a grinding metal scream as the leg snaps, a titanic splash, roaring spray, then hissing steam, ticking metal, soft snowfall, a low power-down hum, and silence.
 ```
+
+### Part A v2 (re-draft) — change from Part A
+
+Adds this line after the palette, and swaps every "walking fortress" for "the mech":
+
+```
+The enemy is always the same giant: a colossal two-legged humanoid war mech, hundreds of meters tall, heavy slab-armored legs ending in huge clawed armored feet, a hunched armored torso, twin cold-white searchlights on its shoulders. It is never a building, bridge or platform.
+```
+
+Final shot changed to: "the armored figure kneels clearly visible behind the anchored lance, gauntlet on the trigger lever, amber rings glowing; behind him the mech's giant clawed foot looms in the storm."
