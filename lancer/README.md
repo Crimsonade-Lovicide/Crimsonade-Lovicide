@@ -1,4 +1,14 @@
-# Lancer — 30s action sequence (Kling draft)
+# Lancer — 30s action sequence
+
+**Final cut:** `lancer_final_30s_1080p.mp4` (Kling 3.0 Pro, 1080p, 30s, hit at ~17.3s).
+Pro parts: `pro/partA_pro.mp4` (job `b316dd28-7581-485f-9011-e109ae8d1f39`) and
+`pro/partB_pro.mp4` (job `a2c3c343-f589-47c8-a9b1-d6b952a7569c`, start frame
+`frames/partA_pro_last.jpg`). Joined with ffmpeg, CRF 17, 0.75s fade at the very end.
+Pro changes vs. the drafts: domed riveted diving-style helmet (not a T-visor), the mech
+described as tall enough that its knees reach the clouds, the upright spiked lance, and
+the mech toppling backward away from the lancer.
+
+The sections below cover the earlier Standard drafts.
 
 A lone armoured lancer anchors a seismic pile-lance on a frozen sea at night and
 brings down a colossal walking fortress. Original concept, built to match the feel of
