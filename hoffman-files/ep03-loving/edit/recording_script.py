@@ -33,10 +33,15 @@ NOTES = {   # delivery notes; keep them short
 }
 SAY = {     # pronunciations: only ones we are sure of, plus names to check
     's07': "Rappahannock: rap-uh-HAN-uck",
-    's09': "Bazile: check before the session (family or Caroline County sources)",
+    's09': "Bazile: buh-ZEEL (stress on the second syllable)",
+    's14': "Bazile: buh-ZEEL",
+    's16': "Bazile: buh-ZEEL",
     's18': "Hirschkop: HIRSH-kop",
-    's19': "McIlwaine: check before the session",
+    's19': "McIlwaine: MACK-ul-wayn (stress on the first syllable)",
 }
+# Bazile and McIlwaine: from the 1967 oral argument recording (Oyez, case 1966/395). Justices Stewart and Fortas and
+# Bernard Cohen all say MACK-ul-wayn to McIlwaine's face. Hirschkop says Bazile once, stressed on the second syllable;
+# one speaker, so less certain; the "-eel" ending follows the French spelling.
 
 
 def sentences(text):
